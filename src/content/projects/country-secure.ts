@@ -9,10 +9,6 @@ import type { ProjectEntry } from "@/features/projects/types";
  *
  * Sin demo en vivo: se desplegó en AWS durante el bootcamp y hoy está dado
  * de baja.
- *
- * TODO: capturas del sistema en public/projects/country-secure-1.png, ... y
- * luego `media: { cover: "...", gallery: [...] }`. Sin `cover` la tarjeta usa
- * la portada generada con la paleta del sitio.
  */
 export const countrySecure: ProjectEntry = {
   slug: "country-secure",
@@ -72,8 +68,13 @@ export const countrySecure: ProjectEntry = {
     "React Hook Form",
     "Zod",
   ],
-  // TODO: capturas del sistema, rutas en public/projects/ (p. ej. "/projects/country-secure-1.png").
-  media: { gallery: [] },
+  // Portada: el escudo de CountrySecure sobre su paleta violeta; fondo del panel:
+  // la foto del guardia de la home, ya desenfocada.
+  media: {
+    cover: "/projects/country-secure-icono.webp",
+    backdrop: "/projects/country-secure-backdrop.webp",
+    gallery: [],
+  },
   tools: ["Docker", "pgAdmin 4", "Swagger", "Git", "GitHub", "AWS"],
   links: {
     frontendRepo: "FabianGQuintana/CountrySecure-Fronted",
