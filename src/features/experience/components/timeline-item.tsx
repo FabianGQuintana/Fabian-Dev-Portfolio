@@ -1,12 +1,24 @@
-import { TechIcon } from "@/components/ui";
+import { ExternalLink, GraduationCap } from "lucide-react";
+
+import { Badge, buttonVariants } from "@/components/ui";
 import type { ExperienceEntry } from "@/config/experience";
 import type { Locale } from "@/i18n/routing";
-import { formatMonthYear } from "@/lib/utils";
+import { cn, formatMonthYear } from "@/lib/utils";
+
+import { ViewProjectButton } from "./view-project-button";
+
+/** Textos de UI del timeline, resueltos del lado servidor. */
+export interface TimelineLabels {
+  present: string;
+  degreeEarned: string;
+  viewSystem: string;
+  viewDegree: string;
+}
 
 interface TimelineItemProps {
   entry: ExperienceEntry;
   locale: Locale;
-  presentLabel: string;
+  labels: TimelineLabels;
 }
 
 /**
@@ -15,17 +27,14 @@ interface TimelineItemProps {
  * El punto violeta se ancla contra la linea del timeline con un
  * desplazamiento negativo que compensa el padding del contenedor.
  */
-export function TimelineItem({
-  entry,
-  locale,
-  presentLabel,
-}: TimelineItemProps) {
+export function TimelineItem({ entry, locale, labels }: TimelineItemProps) {
   const start = entry.startDate
     ? formatMonthYear(entry.startDate, locale)
     : null;
   const end = entry.endDate
     ? formatMonthYear(entry.endDate, locale)
-    : presentLabel;
+    : labels.present;
+  const description = entry.description?.[locale];
 
   return (
     <article className="relative">
@@ -45,18 +54,34 @@ export function TimelineItem({
         </p>
       ) : null}
 
-      <p className="mt-4 max-w-[68ch] text-text-secondary">
-        {entry.description[locale]}
-      </p>
+      {entry.degreeEarned ? (
+        <Badge variant="accent" className="mt-3 px-3 py-1 text-sm">
+          <GraduationCap aria-hidden="true" className="size-4!" />
+          {labels.degreeEarned}
+        </Badge>
+      ) : null}
 
-      {entry.tech.length > 0 ? (
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Stack">
-          {entry.tech.map((tech) => (
-            <li key={tech}>
-              <TechIcon name={tech} withLabel className="h-9" />
-            </li>
-          ))}
-        </ul>
+      {description ? (
+        <p className="mt-4 max-w-[68ch] text-text-secondary">{description}</p>
+      ) : null}
+
+      {entry.projectSlug ? (
+        <ViewProjectButton slug={entry.projectSlug} label={labels.viewSystem} />
+      ) : null}
+
+      {entry.credentialUrl ? (
+        <a
+          href={entry.credentialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({ variant: "secondary", size: "md" }),
+            "mt-4",
+          )}
+        >
+          {labels.viewDegree}
+          <ExternalLink aria-hidden="true" />
+        </a>
       ) : null}
     </article>
   );

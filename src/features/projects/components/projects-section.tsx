@@ -49,6 +49,7 @@ export async function ProjectsSection({ locale }: ProjectsSectionProps) {
     showMore: t("show_more"),
     showLess: t("show_less"),
     galleryTitle: t("gallery_title"),
+    videoTitle: t("video_title"),
     galleryPrev: t("gallery_prev"),
     galleryNext: t("gallery_next"),
     carouselPrev: t("carousel_prev"),

@@ -17,7 +17,7 @@ export const goberTrack: ProjectEntry = {
   repo: "SergiNavarr/obra-publica-verificable",
   private: true,
   featured: false,
-  order: 4,
+  order: 5,
   // Presentado en una hackathon y desplegado (Vercel + Stellar testnet).
   // Mantiene la etiqueta "Hackathon · Desplegado".
   status: "hackathon",

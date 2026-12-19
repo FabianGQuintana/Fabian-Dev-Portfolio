@@ -12,12 +12,12 @@ import { StaggerContainer, StaggerItem } from "@/components/motion";
 import type { ExperienceEntry } from "@/config/experience";
 import type { Locale } from "@/i18n/routing";
 
-import { TimelineItem } from "./timeline-item";
+import { TimelineItem, type TimelineLabels } from "./timeline-item";
 
 interface TimelineProps {
   items: readonly ExperienceEntry[];
   locale: Locale;
-  presentLabel: string;
+  labels: TimelineLabels;
 }
 
 /**
@@ -27,7 +27,7 @@ interface TimelineProps {
  * abajo segun cuanto del timeline ya paso por la pantalla. Con movimiento
  * reducido queda completa y fija.
  */
-export function Timeline({ items, locale, presentLabel }: TimelineProps) {
+export function Timeline({ items, locale, labels }: TimelineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -52,11 +52,7 @@ export function Timeline({ items, locale, presentLabel }: TimelineProps) {
         <ol className="space-y-10">
           {items.map((item) => (
             <StaggerItem key={item.id}>
-              <TimelineItem
-                entry={item}
-                locale={locale}
-                presentLabel={presentLabel}
-              />
+              <TimelineItem entry={item} locale={locale} labels={labels} />
             </StaggerItem>
           ))}
         </ol>

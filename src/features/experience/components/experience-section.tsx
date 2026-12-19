@@ -11,6 +11,8 @@ import type { Locale } from "@/i18n/routing";
 
 import { Timeline } from "./timeline";
 
+import type { TimelineLabels } from "./timeline-item";
+
 interface ExperienceSectionProps {
   locale: Locale;
 }
@@ -24,6 +26,12 @@ interface ExperienceSectionProps {
  */
 export async function ExperienceSection({ locale }: ExperienceSectionProps) {
   const t = await getTranslations("experience");
+  const labels: TimelineLabels = {
+    present: t("present"),
+    degreeEarned: t("degree_earned"),
+    viewSystem: t("view_system"),
+    viewDegree: t("view_degree"),
+  };
 
   return (
     <section
@@ -39,7 +47,7 @@ export async function ExperienceSection({ locale }: ExperienceSectionProps) {
           title={t("work_title")}
           items={experience}
           locale={locale}
-          presentLabel={t("present")}
+          labels={labels}
           emptyLabel={t("empty")}
         />
         <TimelineColumn
@@ -47,7 +55,7 @@ export async function ExperienceSection({ locale }: ExperienceSectionProps) {
           title={t("education_title")}
           items={education}
           locale={locale}
-          presentLabel={t("present")}
+          labels={labels}
           emptyLabel={t("empty")}
         />
       </div>
@@ -60,7 +68,7 @@ interface TimelineColumnProps {
   title: string;
   items: readonly ExperienceEntry[];
   locale: Locale;
-  presentLabel: string;
+  labels: TimelineLabels;
   emptyLabel: string;
 }
 
@@ -69,7 +77,7 @@ function TimelineColumn({
   title,
   items,
   locale,
-  presentLabel,
+  labels,
   emptyLabel,
 }: TimelineColumnProps) {
   return (
@@ -89,7 +97,7 @@ function TimelineColumn({
       />
       <div className="mt-8">
         {items.length > 0 ? (
-          <Timeline items={items} locale={locale} presentLabel={presentLabel} />
+          <Timeline items={items} locale={locale} labels={labels} />
         ) : (
           <p className="text-text-secondary">{emptyLabel}</p>
         )}
