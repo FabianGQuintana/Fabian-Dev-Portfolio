@@ -15,7 +15,12 @@ export const siteConfig = {
   name: "Fabian Quintana",
   /** Iniciales para el logo del header y el avatar de placeholder. */
   monogram: "FQ",
-  role: "AI-Augmented Software Developer",
+  /**
+   * Rol sin traducir: alimenta el manifest, la imagen OG y el JSON-LD
+   * (jobTitle). Va en espanol porque es el locale por defecto; el Hero y los
+   * titulos de la pagina usan `hero.role` de src/messages/ en cada idioma.
+   */
+  role: "Analista en Sistemas · Full Stack Developer",
 
   /**
    * Tagline del Hero (Opcion A del plan).

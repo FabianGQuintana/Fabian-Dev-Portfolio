@@ -9,11 +9,30 @@ export interface ExperienceEntry {
   /** Empresa o institucion. */
   readonly company: string;
   readonly role: Record<Locale, string>;
-  readonly description: Record<Locale, string>;
+  /** Opcional: una entrada con `projectSlug` puede prescindir del texto. */
+  readonly description?: Record<Locale, string>;
   /** Formato "YYYY-MM". null = entrada sin fechas (no se muestra la linea). */
   readonly startDate: string | null;
-  /** null = presente. */
+  /** null = presente (salvo que `endDatePending` sea true). */
   readonly endDate: string | null;
+  /**
+   * La entrada ya termino pero falta cargar la fecha de fin. En produccion no
+   * se muestra la linea de fechas (para no decir "Actualidad"); en desarrollo
+   * aparece un aviso TODO para completarla.
+   */
+  readonly endDatePending?: boolean;
+  /** Muestra el badge destacado "Título obtenido" con icono de graduacion. */
+  readonly degreeEarned?: boolean;
+  /**
+   * URL del titulo o certificado (PDF en public/ o enlace externo). Cuando se
+   * completa, la entrada muestra un boton "Ver título". Vacio = sin boton.
+   */
+  readonly credentialUrl?: string;
+  /**
+   * Slug de un proyecto de src/content/projects. Muestra un boton "Ver
+   * sistema" que lleva a la seccion de proyectos y abre ese proyecto.
+   */
+  readonly projectSlug?: string;
   readonly tech: readonly string[];
 }
 
@@ -41,11 +60,26 @@ export const experience: readonly ExperienceEntry[] = [
 ];
 
 /**
- * Formacion academica.
- *
- * PLACEHOLDER: completar con la carrera, la institucion y las fechas reales.
+ * Formacion academica, de la mas reciente a la mas antigua.
  */
 export const education: readonly ExperienceEntry[] = [
+  {
+    id: "analista-sistemas",
+    company: "Universidad Nacional del Nordeste (UNNE)",
+    role: {
+      es: "Analista en Sistemas de Información",
+      en: "Information Systems Analyst",
+    },
+    startDate: "2023-03",
+    // TODO(Fabian): completar la fecha de egreso ("YYYY-MM") y quitar
+    // `endDatePending`. El titulo esta en tramite.
+    endDate: null,
+    endDatePending: true,
+    degreeEarned: true,
+    // Cuando tengas el titulo: credentialUrl: "/titulos/analista-sistemas.pdf"
+    credentialUrl: undefined,
+    tech: [],
+  },
   {
     id: "carrera",
     company: "Universidad Nacional del Nordeste (UNNE)",
@@ -54,41 +88,35 @@ export const education: readonly ExperienceEntry[] = [
       en: "Bachelor's in Information Systems",
     },
     description: {
-      es: "Actualmente cursando el ciclo superior (4to/5to año). Formación integral con fuerte enfoque en bases de datos, arquitectura de software y diseño de sistemas. Título intermedio obtenido: Analista de Sistemas.",
-      en: "Currently in the advanced cycle (4th/5th year). Comprehensive education with a strong focus on databases, software architecture, and systems design. Earned intermediate degree: Systems Analyst.",
+      es: "Actualmente cursando el ciclo superior (4to/5to año). Formación integral con fuerte enfoque en bases de datos, arquitectura de software y diseño de sistemas.",
+      en: "Currently in the advanced cycle (4th/5th year). Comprehensive education with a strong focus on databases, software architecture, and systems design.",
     },
     startDate: "2023-03", // Si empezaste antes, podés ajustar este año
     endDate: null,
     tech: [],
   },
   {
-    id: "bootcamp-devlights-nextjs",
+    id: "bootcamp-devlights-2026",
     company: "DevLights",
     role: {
-      es: "Bootcamp Frontend (Next.js, React & Tailwind)",
-      en: "Frontend Bootcamp (Next.js, React & Tailwind)",
-    },
-    description: {
-      es: "Segundo bootcamp, actualmente en curso. Profundizo en el desarrollo frontend moderno con Next.js, React y Tailwind CSS, construyendo aplicaciones web completas con buenas prácticas.",
-      en: "Second bootcamp, currently in progress. Deepening my modern frontend skills with Next.js, React and Tailwind CSS, building complete web applications following best practices.",
+      es: "Bootcamp DevLights - 2026",
+      en: "DevLights Bootcamp - 2026",
     },
     startDate: "2026-10",
-    endDate: null,
+    endDate: "2026-12",
+    projectSlug: "changuito",
     tech: ["Next.js", "React", "Tailwind CSS"],
   },
   {
-    id: "bootcamp-devlights",
+    id: "bootcamp-devlights-2025",
     company: "DevLights",
     role: {
-      es: "Bootcamp Full Stack (C# & React)",
-      en: "Full Stack Bootcamp (C# & React)",
-    },
-    description: {
-      es: "Programa intensivo de formación técnica. Desarrollo de aplicaciones utilizando C# y .NET para el backend, junto con React para el frontend, aplicando buenas prácticas y trabajo en equipo. Aplicando como contenido extra Herramientas de Versionado, Tableros y Cloud.",
-      en: "Intensive technical training program. Application development using C# and .NET for the backend, along with React for the frontend, applying best practices and teamwork. Applying as extra content Versioning Tools, Boards and Cloud Computing.",
+      es: "Bootcamp DevLights - 2025",
+      en: "DevLights Bootcamp - 2025",
     },
     startDate: "2025-08",
     endDate: "2025-12",
+    projectSlug: "country-secure",
     tech: ["React", "C#", "AWS", "Git", "GitHub", "Trello", "Jira"],
   },
   {

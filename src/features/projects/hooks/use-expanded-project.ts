@@ -4,6 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const HASH_PREFIX = "proyecto/";
 
+/** Hash que abre un proyecto: `#proyecto/{slug}`. */
+export function projectHash(slug: string): string {
+  return `#${HASH_PREFIX}${slug}`;
+}
+
 /** Lee el slug desde el hash de la URL: `#proyecto/mi-sistema`. */
 function readSlugFromHash(): string | null {
   if (typeof window === "undefined") return null;
@@ -49,11 +54,16 @@ export function useExpandedProject() {
     requestAnimationFrame(() => triggerRef.current?.focus());
   }, []);
 
-  // Sincronizar cuando el usuario navega con atras/adelante.
+  // Sincronizar cuando el usuario navega con atras/adelante, o cuando otra
+  // seccion cambia el hash (p. ej. el boton "Ver sistema" de la trayectoria).
   useEffect(() => {
     const sync = () => setExpandedSlug(readSlugFromHash());
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
   }, []);
 
   // Bloqueo de scroll con compensacion de scrollbar.

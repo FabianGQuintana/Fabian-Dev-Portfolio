@@ -12,7 +12,7 @@
     "home": "Inicio"
   },
   "hero": {
-    "role": "Full Stack Developer · AI-Augmented",
+    "role": "Analista en Sistemas · Full Stack Developer",
     "tagline": "Diseño la base de datos, construyo la API y perfecciono la interfaz. Sistemas completos, con arquitectura limpia.",
     "cta_projects": "Ver proyectos",
     "cta_resume": "Descargar CV",
@@ -29,7 +29,10 @@
     "present": "Actualidad",
     "empty": "Todavía no hay experiencia cargada acá — vuelvo pronto con la trayectoria completa.",
     "work_title": "Experiencia laboral",
-    "education_title": "Formación académica"
+    "education_title": "Formación académica",
+    "degree_earned": "Título obtenido",
+    "view_system": "Ver sistema",
+    "view_degree": "Ver título"
   },
   "projects": {
     "title": "Proyectos",

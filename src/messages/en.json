@@ -12,7 +12,7 @@
     "home": "Home"
   },
   "hero": {
-    "role": "Full Stack Developer · AI-Augmented",
+    "role": "Information Systems Analyst · Full Stack Developer",
     "tagline": "I design the database, build the API and refine the interface. Complete systems, clean architecture.",
     "cta_projects": "View projects",
     "cta_resume": "Download CV",
@@ -29,7 +29,10 @@
     "present": "Present",
     "empty": "No experience loaded here yet — full background coming soon.",
     "work_title": "Work experience",
-    "education_title": "Education"
+    "education_title": "Education",
+    "degree_earned": "Degree earned",
+    "view_system": "View system",
+    "view_degree": "View degree"
   },
   "projects": {
     "title": "Projects",

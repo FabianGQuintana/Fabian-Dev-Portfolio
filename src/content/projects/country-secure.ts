@@ -18,7 +18,7 @@ export const countrySecure: ProjectEntry = {
   slug: "country-secure",
   repo: "FabianGQuintana/CountrySecure-API",
   featured: true,
-  order: 2,
+  order: 3,
   status: "finished",
 
   content: {
