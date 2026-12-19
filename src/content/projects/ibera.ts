@@ -7,8 +7,8 @@ import type { ProjectEntry } from "@/features/projects/types";
  * El deploy del frontend se enlaza como demo en vivo (links.demo).
  *
  * TODO: capturas del sistema en public/projects/ibera-1.png, ... y luego
- * `media: { cover: "/projects/ibera-1.png", gallery: [...] }`. Sin `cover`
- * la tarjeta usa la portada generada con la paleta del sitio.
+ * `media.gallery: [...]`. La portada y el fondo del panel ya estan
+ * (ibera-portada.webp, ibera-backdrop.webp).
  */
 export const ibera: ProjectEntry = {
   slug: "ibera",
@@ -81,7 +81,13 @@ export const ibera: ProjectEntry = {
     "Cloudflare",
     "pgAdmin 4",
   ],
-  media: { gallery: [] },
+  // Portada: el isotipo de IBERA sobre su paleta de atardecer. Fondo del
+  // panel: el hero de la web, ya desenfocado.
+  media: {
+    cover: "/projects/ibera-portada.webp",
+    backdrop: "/projects/ibera-backdrop.webp",
+    gallery: [],
+  },
   links: {
     demo: "https://iberapp-esteros.vercel.app",
   },
