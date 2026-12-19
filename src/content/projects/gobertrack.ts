@@ -7,10 +7,6 @@ import type { ProjectEntry } from "@/features/projects/types";
  * Repo privado: la tarjeta no tiene enlaces a GitHub ni consulta la API.
  * El tablero está desplegado en Vercel (links.demo) y el contrato en Stellar
  * testnet.
- *
- * TODO: capturas del sistema en public/projects/gobertrack-1.png, ... y luego
- * `media: { cover: "/projects/gobertrack-1.png", gallery: [...] }`. Sin
- * `cover` la tarjeta usa la portada generada con la paleta del sitio.
  */
 export const goberTrack: ProjectEntry = {
   slug: "gobertrack",
@@ -72,7 +68,12 @@ export const goberTrack: ProjectEntry = {
     "Vitest",
   ],
   tools: ["Git", "GitHub", "VS Code", "Stellar CLI", "OpenAPI", "Vercel"],
-  media: { gallery: [] },
+  // Portada: el isotipo de GoberTrack sobre su paleta; fondo del panel: el home, ya desenfocado.
+  media: {
+    cover: "/projects/gobertrack-cover.webp",
+    backdrop: "/projects/gobertrack-backdrop.webp",
+    gallery: [],
+  },
   links: {
     demo: "https://gober-track.vercel.app",
   },
