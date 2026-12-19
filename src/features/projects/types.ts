@@ -52,6 +52,18 @@ export interface ProjectMedia {
    * que es caro en moviles.
    */
   backdrop?: string;
+  /**
+   * Video de presentacion (MP4 H.264 en public/projects/). Se muestra en el
+   * detalle con controles y sin autoplay. Con `poster` no se descarga nada
+   * hasta darle play; sin `poster` se baja solo el indice para mostrar el
+   * primer cuadro.
+   */
+  video?: {
+    src: string;
+    poster?: string;
+    /** Video vertical (9:16): se muestra angosto y centrado. */
+    vertical?: boolean;
+  };
 }
 
 /** Lo que trae GitHub. Todo opcional: puede no estar disponible. */
@@ -97,6 +109,7 @@ export interface ProjectUiLabels {
   showMore: string;
   showLess: string;
   galleryTitle: string;
+  videoTitle: string;
   galleryPrev: string;
   galleryNext: string;
   carouselPrev: string;

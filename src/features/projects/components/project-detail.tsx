@@ -447,6 +447,38 @@ export function ProjectDetail({
             </div>
           </div>
 
+          {project.media?.video ? (
+            <section
+              aria-label={labels.videoTitle}
+              className="mx-auto max-w-5xl space-y-4 px-6 pb-16 sm:px-10"
+            >
+              <h4 className="text-label text-text-muted">
+                {labels.videoTitle}
+              </h4>
+              {/* Sin autoplay. Sin `poster`, `#t=2` + preload="metadata"
+                  muestra un cuadro de vista previa (tambien en iOS) bajando solo el
+                  indice del MP4; el resto se pide al darle play.
+                  `playsInline` evita el salto a pantalla completa en iOS. */}
+              <video
+                src={
+                  project.media.video.poster
+                    ? project.media.video.src
+                    : `${project.media.video.src}#t=2`
+                }
+                poster={project.media.video.poster}
+                controls
+                preload={project.media.video.poster ? "none" : "metadata"}
+                playsInline
+                className={cn(
+                  "w-full rounded-xl border border-border-default bg-black object-contain",
+                  project.media.video.vertical
+                    ? "mx-auto block aspect-9/16 max-h-[80vh] w-auto max-w-full"
+                    : "aspect-video",
+                )}
+              />
+            </section>
+          ) : null}
+
           {project.media?.gallery && project.media.gallery.length > 0 ? (
             <div className="mx-auto max-w-5xl px-6 pb-16 sm:px-10">
               <ProjectGallery

@@ -13,8 +13,7 @@ import type { ProjectEntry } from "@/features/projects/types";
  * `solution`, en ambos idiomas) para que quede tal como lo querés contar.
  *
  * TODO: capturas del sistema en public/projects/changuito-1.png, ... y luego
- * `media: { cover: "...", gallery: [...] }`. Sin `cover` la tarjeta usa la
- * portada generada con la paleta del sitio.
+ * `media.gallery: [...]`.
  */
 export const changuito: ProjectEntry = {
   slug: "changuito",
@@ -71,9 +70,15 @@ export const changuito: ProjectEntry = {
     "Leaflet",
   ],
   tools: ["Git", "GitHub", "Swagger"],
-  // Home de Changuito, ya desenfocado, como fondo del panel de detalle.
+  // Portada: el carrito de Changuito (icon.svg del frontend) sobre su paleta.
+  // Fondo del panel: el home ya desenfocado. Video: presentacion del sistema.
   media: {
+    cover: "/projects/changuito-portada.webp",
     backdrop: "/projects/changuito-backdrop.webp",
+    video: {
+      src: "/projects/changuito-demo.mp4",
+      vertical: true,
+    },
   },
   links: {
     demo: "https://changuito-frontend.vercel.app/",
