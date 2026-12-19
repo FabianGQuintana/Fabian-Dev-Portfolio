@@ -54,8 +54,8 @@ export const education: readonly ExperienceEntry[] = [
       en: "Bachelor's in Information Systems",
     },
     description: {
-      es: "Actualmente cursando el ciclo superior (4to/5to año). Formación integral con fuerte enfoque en bases de datos, arquitectura de software y diseño de sistemas. Título intermedio obtenido: Analista de Sistemas.",
-      en: "Currently in the advanced cycle (4th/5th year). Comprehensive education with a strong focus on databases, software architecture, and systems design. Earned intermediate degree: Systems Analyst.",
+      es: "Actualmente cursando el ciclo superior (4to/5to año). Formación integral con fuerte enfoque en bases de datos, arquitectura de software y diseño de sistemas. Título intermedio obtenido: Analista en Sistemas de Información.",
+      en: "Currently in the advanced cycle (4th/5th year). Comprehensive education with a strong focus on databases, software architecture, and systems design. Earned intermediate degree: Information Systems Analyst.",
     },
     startDate: "2023-03", // Si empezaste antes, podés ajustar este año
     endDate: null,
