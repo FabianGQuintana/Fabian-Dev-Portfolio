@@ -248,7 +248,7 @@ export function ProjectCarousel({
                 markInteraction();
                 goTo(active - 1);
               }}
-              className="max-md:hidden"
+              className="max-lg:hidden"
             />
             <ArrowButton
               direction="next"
@@ -258,25 +258,14 @@ export function ProjectCarousel({
                 markInteraction();
                 goTo(active + 1);
               }}
-              className="max-md:hidden"
+              className="max-lg:hidden"
             />
           </>
         ) : null}
       </div>
 
       {hasControls ? (
-        <div className="mt-8 flex items-center justify-center gap-4">
-          <ArrowButton
-            direction="prev"
-            inline
-            label={labels.carouselPrev}
-            disabled={active === 0}
-            onClick={() => {
-              markInteraction();
-              goTo(active - 1);
-            }}
-            className="md:hidden"
-          />
+        <div className="mt-8 flex items-center justify-between gap-4 lg:justify-center">
           <div className="flex items-center gap-2">
             {Array.from({ length: stops }, (_, index) => (
               <button
@@ -303,17 +292,28 @@ export function ProjectCarousel({
               </button>
             ))}
           </div>
-          <ArrowButton
-            direction="next"
-            inline
-            label={labels.carouselNext}
-            disabled={active >= stops - 1}
-            onClick={() => {
-              markInteraction();
-              goTo(active + 1);
-            }}
-            className="md:hidden"
-          />
+          <div className="flex items-center gap-2 lg:hidden">
+            <ArrowButton
+              direction="prev"
+              inline
+              label={labels.carouselPrev}
+              disabled={active === 0}
+              onClick={() => {
+                markInteraction();
+                goTo(active - 1);
+              }}
+            />
+            <ArrowButton
+              direction="next"
+              inline
+              label={labels.carouselNext}
+              disabled={active >= stops - 1}
+              onClick={() => {
+                markInteraction();
+                goTo(active + 1);
+              }}
+            />
+          </div>
         </div>
       ) : null}
     </div>
@@ -331,9 +331,9 @@ interface ArrowButtonProps {
 }
 
 /**
- * Flecha del carrusel. En md+ flota en los costados, centrada en vertical:
- * en xl+ afuera del contenido (hay margen lateral de sobra) y en md-lg
- * montada sobre el borde para no recortar las tarjetas. En movil va en la
+ * Flecha del carrusel. En lg+ flota en los costados, centrada en vertical:
+ * en xl+ afuera del contenido (hay margen lateral de sobra) y en lg
+ * montada sobre el borde para no recortar las tarjetas. En movil y tablet va en la
  * fila inferior junto a los puntos, para no tapar contenido.
  */
 function ArrowButton({
@@ -356,9 +356,9 @@ function ArrowButton({
         "motion-safe:transition-all motion-safe:duration-200",
         "hover:border-accent-500 hover:bg-accent-500 hover:text-white",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400",
-        "disabled:pointer-events-none disabled:opacity-0 max-md:disabled:opacity-35",
+        "disabled:pointer-events-none disabled:opacity-0 max-lg:disabled:opacity-35",
         inline
-          ? "size-11"
+          ? "size-10"
           : cn(
               "absolute top-1/2 z-10 size-12 -translate-y-1/2 xl:size-14",
               "motion-safe:hover:scale-110 motion-safe:active:scale-95",
