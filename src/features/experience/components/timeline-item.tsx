@@ -1,6 +1,6 @@
 import { ExternalLink, GraduationCap } from "lucide-react";
 
-import { Badge, buttonVariants, TechIcon } from "@/components/ui";
+import { Badge, buttonVariants } from "@/components/ui";
 import type { ExperienceEntry } from "@/config/experience";
 import type { Locale } from "@/i18n/routing";
 import { cn, formatMonthYear } from "@/lib/utils";
@@ -21,8 +21,6 @@ interface TimelineItemProps {
   labels: TimelineLabels;
 }
 
-const IS_DEV = process.env.NODE_ENV !== "production";
-
 /**
  * Un punto de la trayectoria.
  *
@@ -36,8 +34,6 @@ export function TimelineItem({ entry, locale, labels }: TimelineItemProps) {
   const end = entry.endDate
     ? formatMonthYear(entry.endDate, locale)
     : labels.present;
-  // Sin fecha de fin cargada, mostrar "Actualidad" seria falso.
-  const showDates = start !== null && !(entry.endDatePending && !entry.endDate);
   const description = entry.description?.[locale];
 
   return (
@@ -52,16 +48,9 @@ export function TimelineItem({ entry, locale, labels }: TimelineItemProps) {
         {entry.company}
       </p>
 
-      {showDates ? (
+      {start ? (
         <p className="mt-1.5 font-mono text-xs tracking-wide text-text-muted">
           {start} — {end}
-        </p>
-      ) : null}
-
-      {IS_DEV && entry.endDatePending && !entry.endDate ? (
-        <p className="mt-1.5 font-mono text-xs text-warning">
-          TODO: completar la fecha de egreso (endDate) en
-          src/config/experience.ts
         </p>
       ) : null}
 
@@ -74,16 +63,6 @@ export function TimelineItem({ entry, locale, labels }: TimelineItemProps) {
 
       {description ? (
         <p className="mt-4 max-w-[68ch] text-text-secondary">{description}</p>
-      ) : null}
-
-      {entry.tech.length > 0 ? (
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Stack">
-          {entry.tech.map((tech) => (
-            <li key={tech}>
-              <TechIcon name={tech} withLabel className="h-9" />
-            </li>
-          ))}
-        </ul>
       ) : null}
 
       {entry.projectSlug ? (
