@@ -45,6 +45,13 @@ export interface ProjectContent {
 export interface ProjectMedia {
   cover?: string;
   gallery?: string[];
+  /**
+   * Fondo del panel de detalle: una captura del sistema que queda fija detras
+   * del contenido, cubierta por un velo del color del tema. Conviene servirla
+   * ya desenfocada (WebP chico): asi no hay `filter: blur` en tiempo real,
+   * que es caro en moviles.
+   */
+  backdrop?: string;
 }
 
 /** Lo que trae GitHub. Todo opcional: puede no estar disponible. */

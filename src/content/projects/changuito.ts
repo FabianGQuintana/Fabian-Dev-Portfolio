@@ -71,6 +71,10 @@ export const changuito: ProjectEntry = {
     "Leaflet",
   ],
   tools: ["Git", "GitHub", "Swagger"],
+  // Home de Changuito, ya desenfocado, como fondo del panel de detalle.
+  media: {
+    backdrop: "/projects/changuito-backdrop.webp",
+  },
   links: {
     demo: "https://changuito-frontend.vercel.app/",
     frontendRepo: "FabianGQuintana/Changuito-Frontend",

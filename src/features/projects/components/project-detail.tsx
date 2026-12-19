@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -80,6 +81,7 @@ export function ProjectDetail({
   const projectTools = project.tools ?? [];
   const extraTools = tools.filter((tool) => !projectTools.includes(tool));
   const titleId = `project-title-${project.slug}`;
+  const backdrop = project.media?.backdrop;
 
   useEffect(() => {
     const panel = panelRef.current;
@@ -154,37 +156,68 @@ export function ProjectDetail({
           <X aria-hidden="true" className="size-5" />
         </button>
 
-        <div className="h-full overflow-y-auto overscroll-contain">
-          {/* Cabecera: la portada de la tarjeta, ahora a lo ancho. */}
-          <header className="relative h-[42vh] min-h-72 overflow-hidden">
-            <motion.div
-              layoutId={`cover-${project.slug}`}
-              transition={layoutTransition}
-              className="absolute inset-0"
+        {/* `isolate`: el fondo (-z-10) queda debajo del contenido pero
+            dentro del panel, y se desplaza junto con el texto. */}
+        <div className="relative isolate h-full overflow-y-auto overscroll-contain">
+          {backdrop ? (
+            // Captura del sistema detras de la cabecera y el comienzo del
+            // contenido. El archivo ya viene desenfocado (sin filter en
+            // tiempo real) y un velo del color del tema la funde con el
+            // fondo: suave arriba, casi opaco donde empieza el texto, asi el
+            // contraste se mantiene en ambos temas. En desktop se ve entera
+            // (mismo ratio que la captura); en movil se recorta sobre el
+            // carrito.
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[75vh] sm:aspect-[1337/600] sm:h-auto"
             >
-              <motion.div
-                className="absolute inset-0"
-                initial={shouldReduceMotion ? false : { scale: 1.35 }}
-                animate={{ scale: 1.05 }}
-                transition={{ duration: 1.1, ease: ease.out }}
-              >
-                <ProjectCover
-                  project={project}
-                  title={content.title}
-                  sizes="100vw"
-                  priority
-                  className="size-full"
+              <Image
+                src={backdrop}
+                alt=""
+                fill
+                sizes="100vw"
+                priority
+                className="object-cover object-[78%_center] sm:object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-bg-base/40 via-bg-base/90 via-40% to-bg-base" />
+            </div>
+          ) : null}
+
+          {/* Cabecera: la portada de la tarjeta, ahora a lo ancho. Con
+              `backdrop` la cabecera queda transparente y se ve el fondo. */}
+          <header className="relative h-[42vh] min-h-72 overflow-hidden">
+            {backdrop ? null : (
+              <>
+                <motion.div
+                  layoutId={`cover-${project.slug}`}
+                  transition={layoutTransition}
+                  className="absolute inset-0"
+                >
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={shouldReduceMotion ? false : { scale: 1.35 }}
+                    animate={{ scale: 1.05 }}
+                    transition={{ duration: 1.1, ease: ease.out }}
+                  >
+                    <ProjectCover
+                      project={project}
+                      title={content.title}
+                      sizes="100vw"
+                      priority
+                      className="size-full"
+                    />
+                  </motion.div>
+                </motion.div>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-bg-base/35"
                 />
-              </motion.div>
-            </motion.div>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-bg-base/35"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-bg-base via-bg-base/75 to-bg-base/35"
-            />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-bg-base via-bg-base/75 to-bg-base/35"
+                />
+              </>
+            )}
             <motion.div
               {...reveal}
               custom={0}
