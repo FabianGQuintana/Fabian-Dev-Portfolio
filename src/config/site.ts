@@ -20,7 +20,7 @@ export const siteConfig = {
    * (jobTitle). Va en espanol porque es el locale por defecto; el Hero y los
    * titulos de la pagina usan `hero.role` de src/messages/ en cada idioma.
    */
-  role: "Analista en Sistemas · Full Stack Developer",
+  role: "Analista en Sistemas de Información · Full Stack Developer",
 
   /**
    * Tagline del Hero (Opcion A del plan).

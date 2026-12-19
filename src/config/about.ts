@@ -13,8 +13,8 @@ export interface AboutProcessStep {
 
 export const aboutContent = {
   bio: {
-    es: "Soy Analista en Sistemas de Información y trabajo de punta a punta. Encaro cada proyecto con el mismo proceso: primero entiendo el problema, después planifico y construyo bases sólidas, y recién entonces diseño la mejor experiencia posible para quien lo va a usar.",
-    en: "I'm an Information Systems Analyst and I work end to end. I approach every project with the same process: first I understand the problem, then I plan and build solid foundations, and only then do I design the best possible experience for the people who will use it.",
+    es: "Soy Analista en Sistemas de Información y trabajo de punta a punta y encaro cada proyecto con el mismo proceso: primero entiendo el problema, después planifico y construyo bases sólidas, y recién entonces diseño la mejor experiencia posible para quien lo va a usar.",
+    en: "I'm an Information Systems Analyst and I work end to end and approach every project with the same process: first I understand the problem, then I plan and build solid foundations, and only then do I design the best possible experience for the people who will use it.",
   } satisfies Record<Locale, string>,
   process: [
     {
