@@ -13,8 +13,8 @@ export interface AboutProcessStep {
 
 export const aboutContent = {
   bio: {
-    es: "Trabajo de punta a punta y encaro cada proyecto con el mismo proceso: primero entiendo el problema, después planifico y construyo bases sólidas, y recién entonces diseño la mejor experiencia posible para quien lo va a usar.",
-    en: "I work end to end and approach every project with the same process: first I understand the problem, then I plan and build solid foundations, and only then do I design the best possible experience for the people who will use it.",
+    es: "Soy Analista en Sistemas de Información y trabajo de punta a punta y encaro cada proyecto con el mismo proceso: primero entiendo el problema, después planifico y construyo bases sólidas, y recién entonces diseño la mejor experiencia posible para quien lo va a usar.",
+    en: "I'm an Information Systems Analyst and I work end to end and approach every project with the same process: first I understand the problem, then I plan and build solid foundations, and only then do I design the best possible experience for the people who will use it.",
   } satisfies Record<Locale, string>,
   process: [
     {
@@ -23,8 +23,8 @@ export const aboutContent = {
         en: "I gather the requirements",
       },
       description: {
-        es: "Aplico lo aprendido en la facultad sobre Especificación de Requerimientos de Software (ERS): entrevistas con los interesados, análisis del proceso actual y requerimientos funcionales y no funcionales bien documentados antes de escribir código.",
-        en: "I apply what I learned at university about Software Requirements Specification (SRS): stakeholder interviews, analysis of the current process, and well-documented functional and non-functional requirements before writing any code.",
+        es: "Aplico mi formación como Analista en Sistemas en la Especificación de Requerimientos de Software (ERS): entrevistas con los interesados, análisis del proceso actual y requerimientos funcionales y no funcionales bien documentados antes de escribir código.",
+        en: "I apply my training as an Information Systems Analyst to Software Requirements Specification (SRS): stakeholder interviews, analysis of the current process, and well-documented functional and non-functional requirements before writing any code.",
       },
     },
     {
